@@ -358,10 +358,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "flash-attn" },
-    { name = "torch", specifier = ">=2.4.0" },
+    { name = "flash-attn", marker = "sys_platform != 'win32'" },
+    { name = "torch", marker = "sys_platform != 'win32'", specifier = ">=2.4.0" },
+    { name = "torch", marker = "sys_platform == 'win32'", specifier = "==2.14.1+cu130", index = "https://download.pytorch.org/whl/cu130" },
     { name = "transformers", specifier = ">=4.51.0" },
-    { name = "triton", specifier = ">=3.0.0" },
+    { name = "triton", marker = "sys_platform != 'win32'", specifier = ">=3.0.0" },
     { name = "xxhash" },
 ]
 
