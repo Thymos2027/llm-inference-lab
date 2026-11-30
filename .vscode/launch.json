@@ -62,6 +62,16 @@
             "justMyCode": false
         },
         {
+            "name": "nano-vLLM 02: GPU KV blocks and prefix reuse",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/03-nano-vllm/trace_blocks.py",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
             "name": "nano-vLLM 01: request lifecycle",
             "type": "debugpy",
             "request": "launch",

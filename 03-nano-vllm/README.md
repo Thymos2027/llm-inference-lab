@@ -8,6 +8,14 @@
 
 第一课已于 2026-11-18 完成解释验收。继续 [第二课：分页 KV cache 与前缀复用](02-paged-kv-cache.md)，配套脚本先验证块管理元数据；真实模型的跨块与复用验收待后续完成。
 
+2026-11-25 更新：`trace_blocks.py` 默认运行真实 GPU 实验，加载 Qwen3，观察跨 256-token 边界的分配、并发请求共享前缀块、修改首 token 后不命中，以及引用计数和释放；同时对比完整 prefill、空缓存分块 prefill 和前缀命中三条路径的 logits，使用同形状的独立分块参考验收复用结果。旧的纯元数据演示保留为 `--metadata-only`。运行方法与验收范围见第二课；新增 GPU 模式的运行结果须以日志中的 PASS 或错误为准。
+
+```powershell
+uv run .\03-nano-vllm\trace_blocks.py
+# 无 GPU、只学习块管理元数据时：
+uv run .\03-nano-vllm\trace_blocks.py --metadata-only
+```
+
 ## 两个仓库的分工
 
 | 位置 | 用途 |
