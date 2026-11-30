@@ -12,12 +12,15 @@
 - 使用 CUDA Event 计时，并通过 Nsight Compute、Nsight Systems 和 SASS 检查性能现象；[TM 参数与指令分析](01-cuda-matmul/04-register-tiling/TM_ANALYSIS.md)。
 - 完成[实验 05](01-cuda-matmul/05-nsight-profiling/README.md)：在 RTX 3060 上，`4096²` shared memory transpose 对照 naive 为 `2.48×`；严格 FP32 的 `1024³` register SGEMM 为 `0.746 ms`，同范围 cuBLAS 为 `0.343 ms`。
 - 开始 [Triton 实验 01](02-triton-kernels/01-vector-add/README.md)：Windows RTX 3060 上的 FP32 Vector Addition 通过非整齐长度检查，并与 PyTorch 单 kernel 加法做 CUDA Graph 计时对照。
+- 在 HiDevLab A2 vNPU 上编译并运行官方 Ascend C Vector Add 样例，通过正确性校验，并完成一次算子级 Profiling。采集结果与限制见 [Ascend C Lab 00](04-ascend-c/00-environment/README.md)。
 
 ## 目录与学习顺序
 
 求职补强使用 [PyTorch 推理基础](00-pytorch-inference-basics/README.md)，覆盖张量语义、CUDA 运行时、性能诊断、自定义算子和最小 KV-cache 运行时。矩阵乘法练习统一放在 [01-cuda-matmul](01-cuda-matmul/README.md)，每节实验各自保存源码和说明。[Triton kernels](02-triton-kernels/README.md) 已从 Vector Addition 开始；[Transformers 基础](00-transformers-basics/README.md)和 [nano-vLLM](03-nano-vllm/README.md) 保留各自进度。
 
 各版本的实测数据见 [FP32 矩阵乘法性能记录](01-cuda-matmul/BENCHMARKS.md)。
+
+[Ascend C 算子练习](04-ascend-c/README.md)使用独立的 HiDevLab 环境，按[四周计划](04-ascend-c/LEARNING_PLAN.md)推进 Vector Add、Tiling、RMSNorm 和 KV Cache Slot Mapping。
 
 ```text
 00-pytorch-inference-basics/ # 面向推理引擎开发维护的 PyTorch 基础
@@ -31,6 +34,7 @@
 └── 06-tensor-core/      # 混合精度矩阵乘法与 Tensor Core
 02-triton-kernels/       # Triton 算子与融合，实验 01 Vector Addition 已建
 03-nano-vllm/            # 推理引擎源码与改造，阶段说明已建
+04-ascend-c/            # HiDevLab 上的昇腾算子开发、正确性验证与 Profiling
 scripts/                  # 共用的 Windows 安装与构建脚本
 ```
 

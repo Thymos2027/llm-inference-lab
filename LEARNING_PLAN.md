@@ -1,6 +1,6 @@
 # 学习计划：从 CUDA 基础到 LLM 推理系统
 
-本项目沿着你分享的建议，学习 **PyTorch 推理运行时**、**CUDA SGEMM 与 Tensor Core**，再开展 **Triton 算子**、**Transformers 基础**与 **nano-vLLM** 的练习，之后进入 Attention / MoE 专项和 vLLM Ascend。目标是能独立写对、测准、解释 GPU kernel，也能追踪请求在推理引擎中的完整路径，并用实验判断系统改动的效果。
+本项目沿着你分享的建议，学习 **PyTorch 推理运行时**、**CUDA SGEMM 与 Tensor Core**，再开展 **Triton 算子**、**Transformers 基础**与 **nano-vLLM** 的练习。昇腾侧在 HiDevLab 开展 [Ascend C 算子开发](04-ascend-c/LEARNING_PLAN.md)，后续继续推进 Attention / MoE 专项和 vLLM Ascend。目标是能独立写对、测准、解释 GPU 和 NPU kernel，也能追踪请求在推理引擎中的完整路径，并用实验判断系统改动的效果。
 
 已有的 `01-cuda-matmul/` 同时承担分享建议里的“CUDA 基础”和“SGEMM”两部分，不为了对齐编号拆散已经完成的课程。CUDA C++、Transformers、nano-vLLM 单卡练习和 Triton 的首个算子均在 Windows 原生环境运行。目录编号沿用原计划；用户已过完阶段 00 与 01；当前推进阶段 03 nano-vLLM，Triton 保留现有进度。
 
@@ -27,6 +27,7 @@ llm-inference-lab/
 │   └── 06-tensor-core/
 ├── 02-triton-kernels/             # Triton 算子与融合实验
 ├── 03-nano-vllm/                  # nano-vLLM 源码学习和受控改造
+├── 04-ascend-c/                  # 昇腾算子学习计划与 HiDevLab 实验记录
 └── scripts/                       # 项目共用脚本
 ```
 
@@ -62,6 +63,7 @@ Transformers 实验 01–05 已有可运行代码和结果：tokenizer、模型�
 | 3. nano-vLLM 项目 | 已找到单独工作树、现有 Qwen3-0.6B 与 Windows `.venv`；单卡 eager 短生成通过 | 跑通固定版本 → Scheduler / continuous batching → KV cache / block table / prefix cache → CUDA Graph 与算子融合 → chunked prefill | 能从请求到输出追踪一次 prefill 和 decode；留有日志或可视化、正确性检查，并在相同负载下比较 TTFT、TPOT、吞吐和显存。 |
 | 4. Attention / MoE 专项 | 待开始 | Decode attention、GQA / KV 复用、Grouped GEMM、offloading；FP8 先分清存储格式与硬件计算能力 | 选一个明确瓶颈做受控实验，记录正确性、负载、硬件和性能变化；不要同时引入多个未验证优化。 |
 | 5. vLLM Ascend 迁移 | 待开始 | 对照已有 CUDA / nano-vLLM 经验阅读真实框架的调度、缓存和算子路径，再做 Profiling、Benchmark 与小改动 | 在可用设备上复现基线，对一个具体问题给出可检查的改动或分析报告；记录模型、精度、并发、延迟、吞吐和环境。 |
+| Ascend C 算子专项 | [Lab 00](04-ascend-c/00-environment/README.md) 已通过 NPU 编译、运行与正确性校验 | [四周计划](04-ascend-c/LEARNING_PLAN.md)覆盖 Vector Add、分核与 Tiling、归约、融合 RMSNorm 和 Slot Mapping | 交付 Fused Add + RMSNorm 的真机正确性和性能报告，以及一页 xLLM 地址翻译任务评估。 |
 
 ## 防止跑偏的规则
 
