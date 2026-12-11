@@ -2,7 +2,17 @@
 
 这组实验面向“使用 PyTorch 开发和维护推理引擎”，不按训练教程展开。重点是看懂张量的底层语义、写出可信的正确性检查、理解 CUDA 的异步执行和显存行为，并能把自定义算子、图捕获与 KV cache 串成一个最小运行时。
 
-所有实验使用仓库根目录的 `.venv`：
+## 在 Colab 云 GPU 上开始
+
+打开 [Colab GPU 入门 Notebook](00-colab-gpu-starter.ipynb)，或将该文件上传到 [Google Colab](https://colab.research.google.com/)。选择 **运行时 → 更改运行时类型 → GPU**，连接后从上到下运行。
+
+Notebook 内置实验 01、05、06、07、08、13 的代码，不需要先推送 GitHub、clone 仓库或下载模型；使用 Colab 自带的 PyTorch，不需要运行根目录的 `uv sync`。不支持原生 BF16 的 GPU 会自动跳过 BF16 比较。内置代码是独立教学快照，不会自动跟随脚本更新。
+
+运行后应看到 GPU 信息及各节的 `PASS`。通过 **文件 → 下载 → 下载 .ipynb** 保存代码和结果，或保存副本到 Google Drive。云端修改不会自动同步回本地项目；GPU 配额、型号及会话寿命以 [Colab 官方说明](https://research.google.com/colaboratory/faq.html) 为准。
+
+## 在本机运行脚本
+
+本机实验使用仓库根目录的 `.venv`：
 
 ```powershell
 uv sync --locked --python 3.12
